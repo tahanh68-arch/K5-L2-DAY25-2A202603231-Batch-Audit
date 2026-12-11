@@ -1,8 +1,31 @@
+# Báo cáo nhóm · Day25 · 2A202603231
 
-# Báo cáo nhóm · Day 25
+Thành/P1, Tính/P2, Đức/P3, theo [TEAM.md](../../TEAM.md). Nhóm đã xác nhận cùng xem 18 ca, giữ hai bản sửa đề xuất. Coach/nhóm cho phép AI xem trực tiếp ảnh/point cloud; AI thực hiện thêm 14 lượt xác minh và QC60. Không ghi các lượt AI là học viên đã gán hoặc QC độc lập.
 
-- Mã nhóm và level
-- Phân công trong [TEAM.md](../../TEAM.md)
-- Bảng 6 batch: chẩn đoán ban đầu, phép sửa giữ lại, kết quả QC, quyết định
-- Dẫn chứng trong [thư mục bài nộp](../../ket-qua/)
-- Kết luận sau phản biện và điều nhóm bỏ sót
+## 1. Dữ liệu, script và phiên bản nhãn
+
+Đủ 6 lô, 36 frame, 1.092 pre-label gốc. Sau xóa 4 E6 rõ, còn 1.088 box (1.056 trong bán kính ≤50 m). Dữ liệu gốc, camera, LiDAR, calib, ZIP và ảnh phân tích giữ ngoài Git. Chỉ nộp nhãn số/văn bản/PDF sơ đồ.
+
+Code triển khai 4 nhóm kiểm cả lô: độ cao, kích thước, hướng Cyclist so Car gần và lệch tâm điểm; có đối chứng liên lô và điều kiện đủ mẫu. Ngưỡng/timeline thật tại audit_plan.md. Script trước sửa cảnh báo L-SIZE/lo4 và L-Z/lo6, sau sửa không còn cờ cả lô theo các ngưỡng hiện tại. Đây không phải chứng nhận mọi box đúng.
+
+Nhóm giữ scale Car lo4 và dz Car/Cyclist lo6. V13/V14 là hai Car khác để xác minh kích thước; V11/V12 kiểm vị trí đứng sau dz. AI xóa thêm cây/hàng rào bị nhận nhầm ở V01/V07/V08/V09 trong các task final riêng. JSON cuối lấy đúng từ phiên bản đã dựng trên CVAT, số box và hình học được đối chiếu API. Tất cả task cũ vẫn giữ để so sánh.
+
+## 2. Ngân sách, T1 và QC
+
+Audit 32/40 lượt, gồm 18 nhóm xác nhận tập thể và 14 AI. Còn 8 dự phòng. QC60 tách riêng, 9/8/9/9/11/14 box cho lo1…lo6. SHA256 trong qc.csv khớp đúng bản cuối; chưa chỉnh nhãn sau lần rút mẫu này.
+
+T1 chạy PointPillars thật trên s04f20, 23 box. Kiểm 10 đầu: giữ 7, chỉnh yaw 1 và occluded 2 trong task71. Công sửa hình học theo script 0,5; không tính attribute edits. Snapshot Day24 v1 chỉ có 5 box/frame nên chưa dùng như nhãn đầy đủ để chấm chất lượng model. Xem [prelabel_report.md](../../ket-qua/prelabel_report.md).
+
+QC AI quan sát 16 OK, 23 E6, 16 E8 nhẹ, 2 E4 và 1 mỗi E1/E2/E3. Tỷ lệ lỗi mẫu 44/60 không phải recall/precision và nhóm đã dùng bảng QC này để chốt quyết định; vẫn phân biệt quan sát AI với QC độc lập của học viên. Với target bị che hoàn toàn chưa chứng nhận tồn tại/hình học. Có ≥3 phiếu, kèm mã frame/box và giới hạn. Xem [QC và task](../../ket-qua/huong_dan_kiem_cvat.md).
+
+## 3. Quyết định T1–T6 đã chốt và phần T7–T8 còn lại
+
+Nhóm đã chốt Hold lo1/4/5/6, Release lo2/lo3 ở tiêu chí lỗi cả lô sau khi nhận bảng QC. Đây là xác nhận quyết định, không phải tuyên bố từng học viên đã tự QC độc lập60 box. E6 lặp >30% ở bốn lô khiến tool gợi ý Rework; do lỗi nền model xuất hiện nhiều lô, cần phân biệt với lỗi riêng cả class trước áp L-OTHER. Hold là lựa chọn khi bằng chứng còn chưa đủ. Root cause model là giả thuyết phù hợp với false positive nhìn thấy, chưa khẳng định lỗi cảm biến.
+
+Chưa có đáp án Coach hoặc phản biện T7/T8. T1–T6 khóa bằng lock-d25 tại commit gửi lần này. Chưa tạo verdict_revised.json hay submit-d25 vì chưa có phản biện T7–T8. Thời điểm push kế hoạch xem GitHub, không hồi tố thời gian hoặc khai đạt hạn chỉ vì file đủ cấu trúc. Báo cáo cá nhân có câu trả lời dựa trên số liệu chung, phần trải nghiệm/phản biện vẫn cần mỗi người xác nhận.
+
+## 4. Đối chiếu Day24 và kiểm tra kỹ thuật
+
+Day24 ghi nhận điểm yếu E1 của Thành và E2 của Tính giảm 4/30 xuống 1/30, nhưng Day25 còn các ca hướng và độ cao phải xem lại bằng camera/ground. E8 chiếm 6/9 dòng audit Day24 vòng2; Day25 có 16/60 E8 trong mẫu, không dùng hai mẫu khác phạm vi để kết luận cải thiện cá nhân. Không gán lịch sử của Quân cho Đức.
+
+CVAT2.81 thực tế nhập/xuất được cuboid với SDK2.81. Đã sửa hỗ trợ MSSV chữ-số và pp_id=0; công cụ export gốc đã dùng shape.type.value tương thích SDK, được kiểm chứng bằng round-trip23 cuboid; có regression test, T1 round-trip thật xuất đủ23 box. Log test tại local/test_results.txt. Checker setup gốc vẫn cảnh báo yêu cầu server≥2.83, giữ nguyên cảnh báo và ghi ngoại lệ môi trường. Không chỉnh dữ liệu gold, gốc hoặc checker để che thất bại.

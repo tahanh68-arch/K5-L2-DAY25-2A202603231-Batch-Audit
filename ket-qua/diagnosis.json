@@ -1,0 +1,105 @@
+{
+  "group": "2A202603231",
+  "status": "group_confirmed_T1_T6_decisions",
+  "review_basis": "18 audit cases confirmed collectively by group; 14 subsequent audit observations and 60 QC observations performed by authorized AI, not claimed independent student QC",
+  "lots": {
+    "lo1": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {
+        "drop_original_refs": [
+          "s01f59:p1"
+        ]
+      },
+      "evidence": "QC có 4/9 box E6 và 4/9 E8. Cần phân xử lỗi nền model với suy giảm riêng lô và xác minh các target bị che. Số đo tại batch_report_sau_sua.json; từng mẫu tại qc.csv. Kết luận QC là quan sát AI cần nhóm phân xử, không có đáp án Coach.",
+      "verdict": "Hold",
+      "root_cause": "model",
+      "opened": 5,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "QC 8 box, không E6, 1 E3 và 2 E8. Không thấy lỗi lặp cả class theo các phép đo; giữ phiếu cho lỗi lẻ, chưa chứng nhận toàn bộ box đúng. Số đo tại batch_report_sau_sua.json; từng mẫu tại qc.csv. Kết luận QC là quan sát AI cần nhóm phân xử, không có đáp án Coach.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 5,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "QC 9 box, 2 E6, 1 E4 và 2 E8. Các lỗi rải rác có cùng kiểu ở lô khác; chưa có bằng chứng L-YAW hoặc lỗi cả class riêng lô. Số đo tại batch_report_sau_sua.json; từng mẫu tại qc.csv. Kết luận QC là quan sát AI cần nhóm phân xử, không có đáp án Coach.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 5,
+      "final_file": ""
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_lwh_by_class": {
+          "Car": {
+            "l": 1.1408271653765747,
+            "w": 1.1684720446746955,
+            "h": 1.1738089631897026
+          }
+        },
+        "keep_base": true,
+        "drop_original_refs": [
+          "s02f06:p18",
+          "s03f52:p32"
+        ]
+      },
+      "evidence": "Sửa L-SIZE giúp hai Car độc lập V13/V14 ôm thân tốt hơn, nhưng QC còn 5/9 E6 và 1 E1 mức nặng. Chưa đủ căn cứ xác nhận lô dùng được. Số đo tại batch_report_sau_sua.json; từng mẫu tại qc.csv. Kết luận QC là quan sát AI cần nhóm phân xử, không có đáp án Coach.",
+      "verdict": "Hold",
+      "root_cause": "model",
+      "opened": 7,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {
+        "drop_original_refs": [
+          "s05f19:p9"
+        ]
+      },
+      "evidence": "QC còn 7/11 E6, tỷ lệ cao nhất mẫu; cần kiểm lại tầng model/miền dữ liệu trước bàn giao. Số đo tại batch_report_sau_sua.json; từng mẫu tại qc.csv. Kết luận QC là quan sát AI cần nhóm phân xử, không có đáp án Coach.",
+      "verdict": "Hold",
+      "root_cause": "model",
+      "opened": 5,
+      "final_file": "lo5_fixed.json"
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "Car,Cyclist",
+      "fix": {
+        "dz_by_class": {
+          "Car": -0.4387133533477785,
+          "Cyclist": -0.4385473170280456
+        }
+      },
+      "evidence": "Sau dz không còn L-Z theo script; QC còn 5/14 E6, 1 E4 và 1 E2 riêng box. Các target bị che cần xác minh tồn tại/hình học. Số đo tại batch_report_sau_sua.json; từng mẫu tại qc.csv. Kết luận QC là quan sát AI cần nhóm phân xử, không có đáp án Coach.",
+      "verdict": "Hold",
+      "root_cause": "model",
+      "opened": 5,
+      "final_file": "lo6_fixed.json"
+    }
+  },
+  "group_confirmation": {
+    "recorded_at": "2026-12-11T12:40:42.199140+07:00",
+    "source": "User confirmed Hold lo1/4/5/6, Release lo2/lo3 after receiving the new QC findings and concrete decision draft",
+    "T7_T8": "User states no coach answer or defence yet",
+    "independent_student_QC_claimed": false
+  }
+}

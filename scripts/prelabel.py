@@ -153,7 +153,7 @@ def push_boxes(path):
             if not all(map(math.isfinite, box.values())) or min(box["l"], box["w"], box["h"]) <= 0:
                 raise ValueError(f"{path} frame {frame} hộp {n}: số không hữu hạn hoặc kích thước <= 0")
             # a box shipped without score must not show a made-up 0.00 in CVAT
-            attrs = {"pp_id": str(b.get("pp_id") or "").strip(),
+            attrs = {"pp_id": ("" if b.get("pp_id") is None else str(b["pp_id"]).strip()),
                      "pp_score": "" if b.get("score") is None else f"{float(b['score']):.2f}",
                      "warn": str(b.get("warn") or "").strip()}
             out.append(dict(box, frame=frame, id=f"p{n}", cls=b["label"], occluded=str(int(bool(b.get("occluded")))),

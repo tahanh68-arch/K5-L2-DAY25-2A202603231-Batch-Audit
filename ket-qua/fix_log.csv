@@ -1,0 +1,8 @@
+lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo4,class,Car,scale_lwh,"{""h"": 1.1738089631897026, ""l"": 1.1408271653765747, ""w"": 1.1684720446746955}",Group retained proposed bulk correction; AI then verified independent boxes. Initial source and approved tasks preserved.,135,"{""l"": 3.5398, ""w"": 1.4863, ""h"": 1.2741}","{""l"": 4.039949999999999, ""w"": 1.73695, ""h"": 1.4957500000000001}","V13,V14"
+lo6,class,Car,dz,-0.4387133533477785,Group retained proposed bulk correction; AI then verified independent boxes. Initial source and approved tasks preserved.,128,0.5178470535278321,0.0791470535278318,"V11,V12"
+lo6,class,Cyclist,dz,-0.4385473170280456,Group retained proposed bulk correction; AI then verified independent boxes. Initial source and approved tasks preserved.,59,0.5546686242103577,0.11616862421035756,"V11,V12"
+lo1,box s01f59:p1 before cleanup,Cyclist,drop,s01f59:p1,AI verified E6 in LiDAR and two cameras under explicit authorization; tree/hedge/fence instead of target.,1,1 false positive present,removed,V01
+lo4,box s02f06:p18 before cleanup,Car,drop,s02f06:p18,AI verified E6 in LiDAR and two cameras under explicit authorization; tree/hedge/fence instead of target.,1,1 false positive present,removed,V07
+lo4,box s03f52:p32 before cleanup,Cyclist,drop,s03f52:p32,AI verified E6 in LiDAR and two cameras under explicit authorization; tree/hedge/fence instead of target.,1,1 false positive present,removed,V08
+lo5,box s05f19:p9 before cleanup,Car,drop,s05f19:p9,AI verified E6 in LiDAR and two cameras under explicit authorization; tree/hedge/fence instead of target.,1,1 false positive present,removed,V09

@@ -109,22 +109,23 @@ def rule_points(box, ctx):
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
-    evidence, flag = {}, False
-    for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
-            continue
-        median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
-            flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
-    return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
+    from batch_metrics import base_rule
+    return base_rule(lot, ctx)
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    from batch_metrics import size_rule
+    return size_rule(lot, ctx)
+
+
+def batch_rule_yaw(lot, ctx):
+    from batch_metrics import yaw_rule
+    return yaw_rule(lot, ctx)
+
+
+def batch_rule_xy(lot, ctx):
+    from batch_metrics import xy_rule
+    return xy_rule(lot, ctx)
 
 
 def read_lot(path):
@@ -177,9 +178,17 @@ def run(lots):
     box_rules = [(n, f) for n, f in globals().items() if n.startswith("rule_") and callable(f)]
     lot_rules = [(n, f) for n, f in globals().items() if n.startswith("batch_rule_") and callable(f)]
     report, flags, table = [], [], []
+    from batch_metrics import measure
+    contexts, all_boxes, measurements = {}, {}, {}
     for name, (lot_dir, path) in lots.items():
-        boxes = read_lot(path)
-        ctx = LotContext(lot_dir, boxes)
+        boxes = all_boxes[name] = read_lot(path)
+        ctx = contexts[name] = LotContext(lot_dir, boxes)
+        ctx.lot_name = name
+        measurements[name] = ctx.measurements = measure(boxes, ctx)
+    for name, (lot_dir, path) in lots.items():
+        boxes = all_boxes[name]
+        ctx = contexts[name]
+        ctx.peer_measurements = measurements
         for box in boxes:
             for rule_name, rule in box_rules:
                 flags.extend((name, box["frame"], box["box_id"], box["label"], code, rule_name)
@@ -192,7 +201,7 @@ def run(lots):
             if result.get("flag"):
                 entries.append({"lot": name, "flag": True, "type": result["type"],
                                 "evidence": result.get("evidence", {}), "rule": rule_name})
-        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": {}}])
+        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": {"class_metrics": ctx.measurements, "status": "no_threshold_crossed_not_a_visual_clearance"}}])
         table.extend(class_table(name, boxes))
     return report, flags, table
 

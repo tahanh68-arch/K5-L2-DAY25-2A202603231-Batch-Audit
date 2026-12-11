@@ -215,3 +215,11 @@ def test_create_before_unlock_points_to_vault(tmp_path):
     res = create(tmp_path, env=env)
     assert res.returncode == 2
     assert "labkit.vault unlock" in res.stderr
+
+
+def test_push_preserves_zero_pp_id(tmp_path):
+    state, env = env_for(tmp_path)
+    result = push(tmp_path, {"frames": {"s01f10": [box(pp_id=0, score=None)]}}, env)
+    assert result.returncode == 0, result.stderr
+    row = json.loads(state.read_text())[0]
+    assert row["attributes"] == [{"spec_id": 11, "value": "0"}]
