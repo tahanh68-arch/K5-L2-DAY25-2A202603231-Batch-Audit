@@ -18,8 +18,8 @@ Các mã `pN` của ca trước cleanup tham chiếu phiên bản lúc mở, kh�
 | Vòng 1 · lo3, lo4 | Lo4 có L-SIZE; lo3 chưa có chứng cứ lỗi cả class. | Car lo4 n=135, trung vị dài/rộng/cao 3,540 / 1,486 / 1,274 m. lo3 script L-NONE, QC sau có E6 2/9 và E4 1/9. | Phân biệt lỗi lẻ với lỗi lặp cả lô và giữ số đo đối chứng. |
 | Vòng 2 · lo1, lo2 | Giữ các ca nhóm đã đối chiếu, không xóa chỉ theo số điểm. | Audit vòng2 có 3 ca mỗi lô; lo2 s02f22:p9 có cờ E2 nhưng nhóm giữ sau đối chiếu. AI sau đó xóa V01 lo1 trong task final riêng. | Ghi đúng người/AI thực hiện và phiên bản task, tránh gộp một lần kiểm tập thể thành ba lần độc lập. |
 | Vòng 3 · lo5, lo6 | Giữ bản dz lo6 và Hold hai lô theo kết quả còn lại. | Car lo6 0,518 m → 0,079 m; Cyclist 0,555 m → 0,116 m. V11/V12 là các box khác để xem lại. QC lo5 E6 7/11, lo6 E6 5/14. | Giữ phiếu lỗi cho phần model chưa xử lý; không tuyên bố mọi box đã sạch. |
-| Cảnh báo tôi cho là nhầm trong mẫu | Không tự sửa đáy lo2 s02f22:p9 từ cờ E2. | Nhóm đã kiểm và giữ ca trong audit vòng2; ước lượng mặt đất cục bộ là dấu hiệu cần xem, không phải nhãn chuẩn. | Đối chiếu view bên và camera trước thay đổi z. |
-| Box định giữ nhưng kiểm kỹ phải sửa | T1 pp_id2 phải sửa hướng dù vẫn chồng khít thân xe. | Đảo yaw thêm pi rad: 1,5784 → 4,7200. Cost hình học ghi 1 sửa, không thêm/xóa. | Giữ snapshot trước và sau, để kiểm lại bằng camera chứ không chỉ BEV. |
+| Cảnh báo chưa đủ căn cứ sửa | Không tự sửa đáy lo2 s02f22:p9 từ cờ E2. | Nhóm đã kiểm và giữ ca trong audit vòng2; ước lượng mặt đất cục bộ là dấu hiệu cần xem, không phải nhãn chuẩn. | Đối chiếu view bên và camera trước thay đổi z. |
+| Box định giữ nhưng kiểm kỹ phải sửa | T1 pp_id2 phải sửa hướng dù vẫn chồng khít thân xe. | Đảo yaw thêm pi rad: 1,5784 → 4,7200. Cost hình học ghi 1 sửa, không thêm/xóa. | Đã đối chiếu API task71, shape8571: yaw 4,719992654 rad, tăng đúng 180°; tâm/kích thước không đổi. Giữ snapshot trước/sau để đối chiếu. |
 
 **Điều thay đổi hoặc còn phân vân trước T7:** Tôi chốt dùng đúng bản v1 đã xác nhận nhưng giữ giới hạn của phép ghép: CSV có 5 box còn model có23. Công7,4 của phép so sánh đó không chứng minh 18 box còn lại đều sai.
 

@@ -36,3 +36,10 @@ CVAT2.81 thực tế nhập/xuất được cuboid với SDK2.81. Đã sửa h�
 Ngày 11/12/2026, người dùng xác nhận các nội dung cần xác nhận đã được nhóm chốt, gồm snapshot `r2_L3_K2.csv` đúng bản Day24 v1 Coach chỉ định để đối chiếu T1. Snapshot này có5 box ở s04f20, còn pre-label và bản cuối T1 có23 box. Kết quả ghép vẫn là cost7,4 khi so từng bản với v1; số18 không ghép trong CSV không tự chứng minh18 box ma hoặc độ chính xác toàn cảnh.
 
 `ket-qua/prelabel_report.md` ở tag khóa còn ghi “chưa xác nhận” vì phản ánh thông tin lúc khóa. Xác nhận sau khóa được bổ sung ở báo cáo nhóm này và PDF theo phạm vi cho phép của SUBMISSION.md. Không sửa file chứng cứ đã khóa, không dời tag hoặc đổi nhãn/QC. Ba báo cáo cá nhân đã bổ sung phiếu6 dòng và số đo trước/sau từ chứng cứ hiện có. Lượt kiểm do AI vẫn giữ nguyên nguồn trong audit/QC; xác nhận nội dung không đổi chúng thành kiểm độc lập của ba học viên.
+
+## Chốt hai ví dụ trong phiếu cá nhân
+
+- **Cảnh báo chưa đủ căn cứ sửa:** Thành dùng lo1 `s01f29:p5` (E2/E6), Tính dùng lo2 `s02f22:p9` (E2), Đức dùng lo3 `s03f45:p18` (E2/E6). Nhóm đã giữ các ca này trong audit. Việc giữ không chứng minh cờ sai hoặc box hoàn toàn đúng; ít điểm có thể do che khuất, nên không tự xóa/sửa từ cờ đơn lẻ. Lần xem lại camera và LiDAR của ca Thành chưa đủ xác nhận box hợp lệ, vì vậy báo cáo ghi rõ giới hạn này.
+- **Box phải sửa sau khi xem kỹ:** T1 `pp_id2` cần đảo hướng đầu–đuôi. Đối chiếu trực tiếp API CVAT task71, shape8571: yaw **1,5784 → 4,719992654 rad**, tăng đúng **π rad (180°)**, tâm và kích thước giữ nguyên. Nhãn trên CVAT đã có phép sửa này; không xoay thêm lần nữa. [Mở task T1](http://localhost:8080/tasks/71/jobs/79). Đức dùng ca V07 lo4 `s02f06:p18` trước cleanup: Car giả đã xóa trong bản final, như nhật ký đã ghi.
+
+Đây là phần làm rõ bằng chứng trong báo cáo sau lock; không sửa lại nhãn đã khóa, audit log, QC hoặc quyết định Hold/Release. T7–T8 vẫn chờ nội dung thực tế từ Coach.
